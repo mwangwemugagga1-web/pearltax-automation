@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mwangwemugagga1-web.github.io/pearltax-automation/sitemap.xml
