@@ -16,10 +16,10 @@ Built with **React 18 + Vite + Tailwind CSS v4**, bundled with `vite-plugin-sing
 
 Some networks (including the network this project was built on) cannot route to the
 Vercel `*.vercel.app` anycast IPs `64.29.17.x` and `216.198.79.x` on port 443, while
-Vercel's custom-domain IPs `76.76.21.x` and GitHub Pages are reachable. The GitHub
-Pages mirror is deployed by `.github/workflows/pages.yml` on every push to `main`, so
-there is a reachable public link while the Vercel side is resolved with a custom domain
-pointing to `cname.vercel-dns.com`.
+Vercel's custom-domain IPs `76.76.21.x` and GitHub Pages (`185.199.108.x`) are
+reachable. The GitHub Pages mirror, built from the same `dist` folder, is therefore the
+reachable public link when a network blocks `*.vercel.app`. On the mirror the in-app
+Share on WhatsApp button shares the mirror URL; on Vercel it shares the Vercel URL.
 
 > **Demonstration only.** PearlTax Automation is a fictional brand. It is not affiliated
 > with URA, NSSF, Bank of Uganda, URSB, ASYCUDA World, PwC, Deloitte, EY or KPMG. All
@@ -119,6 +119,18 @@ files (including `index.html`, the APK and `og-image.png`) and a static `vercel.
 then run the command above from that folder. Include `og-image.png` in both the staged
 root and the staged `pearltax-automation/` folder, plus `robots.txt`, `sitemap.xml` and
 the IndexNow key file at the staged root.
+
+### GitHub Pages mirror
+
+GitHub Pages serves the mirrored build at
+`https://mwangwemugagga1-web.github.io/pearltax-automation/` from the `gh-pages` branch
+(branch root holds the contents of `dist/` plus an empty `.nojekyll` file). Pages is
+configured with `build_type: legacy` and source `gh-pages` at `/`.
+
+To refresh the mirror after rebuilding, copy `dist` contents into a temporary folder,
+add `.nojekyll`, commit on an orphan `gh-pages` branch and force push it to
+`https://github.com/mwangwemugagga1-web/pearltax-automation.git`. The canonical link in
+`index.html` still points search engines at the Vercel branded URL.
 
 ### Search engines and IndexNow
 
