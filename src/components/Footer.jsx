@@ -172,7 +172,6 @@ export default function Footer() {
                 <a
                   href={DEVELOPER.phoneHref}
                   className="group flex items-center gap-3"
-                  aria-label={`Call ${DEVELOPER.label} ${DEVELOPER.name} on ${DEVELOPER.phoneDisplay}`}
                 >
                   <span className="rounded-xl bg-gold-400/15 p-2.5 text-gold-300">
                     <Icon name="phone" className="h-4 w-4" />
