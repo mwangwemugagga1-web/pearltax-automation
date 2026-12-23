@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import PhoneMockup from '../components/PhoneMockup.jsx'
 import ShareWhatsApp from '../components/ShareWhatsApp.jsx'
 import { Disclaimer } from '../components/ui.jsx'
 import { APK } from '../data/downloads.js'
@@ -51,7 +50,7 @@ export default function Download() {
           className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-gold-400/20 blur-3xl"
           aria-hidden="true"
         />
-        <div className="wrap relative grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:py-16">
+        <div className="wrap relative py-14 lg:py-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-gold-100 ring-1 ring-inset ring-white/15">
               <Icon name="smartphone" className="h-3.5 w-3.5 text-gold-300" />
@@ -102,9 +101,6 @@ export default function Download() {
                 </div>
               ))}
             </dl>
-          </div>
-          <div className="pb-2">
-            <PhoneMockup className="rotate-2 transition duration-500 hover:rotate-0" />
           </div>
         </div>
       </section>

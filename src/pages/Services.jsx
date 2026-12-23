@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import ActivityArt from '../components/ActivityArt.jsx'
 import { Badge, Card, Disclaimer } from '../components/ui.jsx'
 import { SERVICES, SERVICE_CATEGORIES } from '../data/services.js'
 import { APK } from '../data/downloads.js'
@@ -19,7 +18,6 @@ const CATEGORY_TONE = {
 
 function ServiceCard({ s }) {
   const [open, setOpen] = useState(false)
-  const hasArt = Boolean(s.art)
   return (
     <Card
       id={`svc-${s.id}`}
@@ -27,34 +25,26 @@ function ServiceCard({ s }) {
         s.featured ? 'ring-2 ring-gold-300/70' : ''
       }`}
     >
-      {hasArt && (
-        <div className="relative aspect-[16/9] overflow-hidden bg-cream">
-          <ActivityArt kind={s.art} rounded={false} className="h-full w-full" />
-          <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-pine-900 shadow-sm">
-            {s.category}
-          </span>
-          {s.featured && (
-            <span className="absolute right-4 top-4 rounded-full bg-gold-400 px-3 py-1 text-[11px] font-extrabold text-pine-950 shadow-sm">
-              Featured
-            </span>
-          )}
-        </div>
-      )}
       <div className="p-6">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-xl bg-gold-100 p-2.5 text-gold-700">
               <Icon name={s.icon} className="h-5 w-5" />
             </span>
-            {!hasArt && <Badge tone={CATEGORY_TONE[s.category] || 'slate'}>{s.category}</Badge>}
-            {s.duration && <span className="text-xs font-medium text-slate-400">{s.duration}</span>}
+            <Badge tone={CATEGORY_TONE[s.category] || 'slate'}>{s.category}</Badge>
+            {s.featured && (
+              <span className="rounded-full bg-gold-400 px-2.5 py-1 text-[11px] font-extrabold text-pine-950">
+                Featured
+              </span>
+            )}
           </div>
+          {s.duration && <span className="shrink-0 text-xs font-medium text-slate-400">{s.duration}</span>}
         </div>
         <h3 className="mt-4 text-lg font-extrabold leading-snug text-ink">{s.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.blurb}</p>
 
         <div className="mt-4 space-y-1.5">
-          {s.deliverables.slice(0, hasArt ? 5 : 4).map((d) => (
+          {s.deliverables.slice(0, 4).map((d) => (
             <p key={d} className="flex items-start gap-2 text-sm text-slate-700">
               <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-pine-600" />
               {d}

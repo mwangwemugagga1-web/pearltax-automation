@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import ActivityArt from '../components/ActivityArt.jsx'
 import { Disclaimer } from '../components/ui.jsx'
 import {
   TRAINING_SESSIONS,
@@ -100,10 +99,7 @@ function SessionNotes({ session, onBook }) {
     <div id="session-notes" className="scroll-mt-28 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-stone-200/80 sm:p-8">
       <div className="grid gap-8 lg:grid-cols-[300px_1fr]">
         <div>
-          <div className="overflow-hidden rounded-2xl ring-1 ring-stone-200">
-            <ActivityArt kind={session.art} rounded={false} className="aspect-[16/10] h-auto w-full" />
-          </div>
-          <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700">
+          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-pine-700">
             Session notes
           </p>
           <h3 className="mt-1 text-2xl font-extrabold leading-snug text-ink">{session.title}</h3>
@@ -752,26 +748,17 @@ export default function Training() {
                     isSel ? 'ring-2 ring-gold-400' : 'ring-stone-200/80'
                   }`}
                 >
-                  <button
-                    type="button"
-                    onClick={() => openNotes(s.id)}
-                    className="relative block aspect-[16/9] w-full overflow-hidden text-left"
-                    aria-label={`Open session notes for ${s.title}`}
-                  >
-                    <ActivityArt kind={s.art} rounded={false} className="h-full w-full transition duration-500 hover:scale-[1.03]" />
-                    <span className="absolute left-4 top-4 flex flex-col items-center rounded-2xl bg-white/95 px-3 py-1.5 text-center shadow-sm">
-                      <span className="text-xl font-extrabold leading-none text-pine-950">{d.day}</span>
-                      <span className="mt-0.5 text-[10px] font-bold tracking-[0.12em] text-gold-700">{d.month}</span>
-                    </span>
-                    <span className="absolute right-4 top-4 rounded-full bg-pine-950/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur">
-                      {s.mode}
-                    </span>
-                    <span className="absolute bottom-4 left-4 rounded-full bg-gold-400 px-3 py-1 text-[11px] font-extrabold text-pine-950">
-                      {feeLabel(s.feeUGX)}
-                    </span>
-                  </button>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-pine-700">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-xs font-bold text-pine-900 ring-1 ring-inset ring-stone-200">
+                        <Icon name="calendar" className="h-3.5 w-3.5 text-pine-600" />
+                        {d.day} {d.month}
+                      </span>
+                      <span className="rounded-full bg-pine-950/85 px-3 py-1 text-[11px] font-semibold text-white">
+                        {s.mode}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-pine-700">
                       {s.category} · {s.level}
                     </p>
                     <h3 className="mt-1.5 text-lg font-extrabold leading-snug text-ink">{s.title}</h3>
@@ -784,6 +771,10 @@ export default function Training() {
                       <span className="inline-flex items-center gap-1.5">
                         <Icon name="clock" className="h-3.5 w-3.5 text-pine-600" />
                         {s.time}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 font-bold text-pine-900">
+                        <Icon name="ticket" className="h-3.5 w-3.5 text-pine-600" />
+                        {feeLabel(s.feeUGX)}
                       </span>
                     </div>
                     <p className="mt-2 text-xs text-slate-500">

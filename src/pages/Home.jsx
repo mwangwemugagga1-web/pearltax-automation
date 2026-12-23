@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom'
 import Icon from '../components/Icon.jsx'
-import ActivityArt from '../components/ActivityArt.jsx'
 import TaxLawSimplifier from '../components/TaxLawSimplifier.jsx'
 import GuideExplorer from '../components/GuideExplorer.jsx'
 import BigFourNews from '../components/BigFourNews.jsx'
-import PhoneMockup from '../components/PhoneMockup.jsx'
 import ShareWhatsApp from '../components/ShareWhatsApp.jsx'
 import { Badge, Card, SectionTitle, Disclaimer } from '../components/ui.jsx'
 import { SERVICES } from '../data/services.js'
@@ -146,21 +144,16 @@ const MORE_SERVICES = [
 function ActivityCard({ a }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200/80 transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-      <Link to={a.to} className="relative block aspect-[16/10] overflow-hidden">
-        <ActivityArt
-          kind={a.art}
-          rounded={false}
-          className="h-full w-full transition duration-500 group-hover:scale-[1.03]"
-        />
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-pine-900 shadow-sm backdrop-blur">
-          {a.tag}
-        </span>
-        <span className="absolute bottom-4 right-4 rounded-full bg-pine-950/85 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur">
-          {a.meta}
-        </span>
-      </Link>
       <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="rounded-full bg-pine-50 px-3 py-1 text-[11px] font-bold text-pine-800 ring-1 ring-inset ring-pine-100">
+            {a.tag}
+          </span>
+          <span className="rounded-full bg-cream px-3 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-inset ring-stone-200">
+            {a.meta}
+          </span>
+        </div>
+        <div className="mt-4 flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
             <Icon name={a.icon} className="h-5 w-5" />
           </span>
@@ -191,18 +184,17 @@ function TrainingCard({ s }) {
   const d = shortDate(s.dateISO)
   return (
     <article className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-stone-200/80 transition hover:shadow-lg">
-      <Link to={`/training?session=${s.id}`} className="relative block aspect-[16/9] overflow-hidden">
-        <ActivityArt kind={s.art} rounded={false} className="h-full w-full" />
-        <div className="absolute left-4 top-4 flex flex-col items-center rounded-2xl bg-white/95 px-3 py-1.5 text-center shadow-sm">
-          <span className="text-xl font-extrabold leading-none text-pine-950">{d.day}</span>
-          <span className="mt-0.5 text-[10px] font-bold tracking-[0.12em] text-gold-700">{d.month}</span>
-        </div>
-        <span className="absolute right-4 top-4 rounded-full bg-pine-950/85 px-3 py-1 text-[11px] font-semibold text-white">
-          {s.mode}
-        </span>
-      </Link>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-pine-700">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-xs font-bold text-pine-900 ring-1 ring-inset ring-stone-200">
+            <Icon name="calendar" className="h-3.5 w-3.5 text-pine-600" />
+            {d.day} {d.month}
+          </span>
+          <span className="rounded-full bg-pine-950/85 px-3 py-1 text-[11px] font-semibold text-white">
+            {s.mode}
+          </span>
+        </div>
+        <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-pine-700">
           {s.category} · {s.level}
         </p>
         <h3 className="mt-1.5 text-base font-extrabold leading-snug text-ink">
@@ -261,8 +253,8 @@ export default function Home() {
           className="pointer-events-none absolute -bottom-40 -left-24 h-[26rem] w-[26rem] rounded-full bg-pine-500/25 blur-3xl"
           aria-hidden="true"
         />
-        <div className="wrap relative grid gap-12 pb-16 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pb-20 lg:pt-16">
-          <div>
+        <div className="wrap relative pb-16 pt-12 lg:pb-20 lg:pt-16">
+          <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-gold-100 ring-1 ring-inset ring-white/15">
               <span className="flex gap-0.5" aria-hidden="true">
                 <span className="h-2.5 w-1 rounded-sm bg-[#1b1b1b]" />
@@ -335,40 +327,6 @@ export default function Home() {
             </dl>
           </div>
 
-          {/* Hero visual */}
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/15 sm:aspect-[4/3]">
-              <ActivityArt kind="hero" rounded={false} className="h-full w-full" />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-pine-950/45 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-            </div>
-            {/* floating card: filing */}
-            <div className="absolute left-2 top-4 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-ink shadow-xl backdrop-blur sm:-left-6 sm:top-8">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-pine-100 text-pine-700">
-                <Icon name="docCheck" className="h-5 w-5" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[13px] font-extrabold">VAT return acknowledged</span>
-                <span className="block text-[11px] font-medium text-slate-500">
-                  December 2026 · demo reference
-                </span>
-              </span>
-            </div>
-            {/* floating card: training */}
-            <div className="absolute bottom-4 right-2 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-ink shadow-xl backdrop-blur sm:-right-5 sm:bottom-8">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-700">
-                <Icon name="graduation" className="h-5 w-5" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-[13px] font-extrabold">Seat reserved: EFRIS lab</span>
-                <span className="block text-[11px] font-medium text-slate-500">
-                  28 January 2027 · Kampala
-                </span>
-              </span>
-            </div>
-          </div>
         </div>
 
         {/* Regulator strip */}
@@ -592,7 +550,7 @@ export default function Home() {
             className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-white/25 blur-3xl"
             aria-hidden="true"
           />
-          <div className="relative grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="relative">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-pine-950 px-3.5 py-1.5 text-xs font-bold text-gold-300">
                 <Icon name="smartphone" className="h-3.5 w-3.5" />
@@ -638,9 +596,6 @@ export default function Home() {
               <p className="mt-3 text-xs font-medium text-pine-950/65">
                 Version {APK.version} · {APK.minAndroid} · demo build
               </p>
-            </div>
-            <div className="pb-1">
-              <PhoneMockup className="rotate-2 transition duration-500 hover:rotate-0" />
             </div>
           </div>
         </div>
