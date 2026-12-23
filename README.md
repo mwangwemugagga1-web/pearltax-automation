@@ -95,11 +95,13 @@ npx vercel deploy <staged-folder> --prod --yes --project pearltax-automation --c
 ```
 
 The GitHub repository `mwangwemugagga1-web/pearltax-automation` is public and holds the
-full source plus the prebuilt `dist/` and APK. Vercel Git auto-deploy is not connected
-yet: connecting requires adding a GitHub Login Connection to the Vercel account first
-(Vercel returned `You need to add a Login Connection to your GitHub account first`).
-After adding it in Vercel account settings, run
-`npx vercel git connect https://github.com/mwangwemugagga1-web/pearltax-automation --project pearltax-automation --yes`.
+full source plus the prebuilt `dist/` and APK. It is connected to this Vercel project
+with `main` as the Production Branch, so every push to `main` triggers a Vercel build
+and production deployment. Vercel reads `vercel.json` (Vite framework, `npm run build`,
+output `dist`), so a Git deployment builds from source.
+
+If a Git build ever ignores `vercel.json`, set the Framework Preset to Vite, the Build
+Command to `npm run build` and the Output Directory to `dist` in Vercel project settings.
 
 After rebuilding (`npm run build`, and the APK if needed), stage a folder containing
 `dist/index.html`, `dist/PearlTax-Automation.apk`, the `dist/pearltax-automation/`
