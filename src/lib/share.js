@@ -1,12 +1,22 @@
 // Share helpers for the branded PearlTax Automation address.
-// The shared link keeps the agency name in its path:
-//   http://localhost:4173/pearltax-automation/
-// A copy of the built index.html also sits in dist/pearltax-automation/,
-// so the branded path works on any static host that serves the dist folder.
+// The public link keeps the agency name in its path:
+//   https://mwangwemugagga1-web.github.io/pearltax-automation/
+// The app is also deployed on Vercel, but some networks (including the one
+// this project was built on) cannot reach *.vercel.app, so share buttons on
+// Vercel point at the publicly reachable GitHub Pages address instead.
 export const SHARE_BRAND = 'PearlTax Automation'
 export const BRAND_SLUG = 'pearltax-automation'
+export const PUBLIC_APP_URL =
+  'https://mwangwemugagga1-web.github.io/pearltax-automation/'
 
-// Build the link people should receive: origin + path ending in
+const PUBLIC_HOSTS = ['mwangwemugagga1-web.github.io']
+
+function isPublicHost(hostname) {
+  const host = hostname.toLowerCase()
+  return host.endsWith('.vercel.app') || PUBLIC_HOSTS.includes(host)
+}
+
+// Build the link people should receive: a path ending in
 // /pearltax-automation/ (index.html, hash routes and query strings dropped).
 export function appShareUrl(rawHref) {
   const href =
@@ -19,6 +29,7 @@ export function appShareUrl(rawHref) {
     return ''
   }
   if (u.protocol !== 'http:' && u.protocol !== 'https:') return ''
+  if (isPublicHost(u.hostname)) return PUBLIC_APP_URL
   const clean = u.pathname.replace(/index\.html?$/i, '').replace(/\/{2,}/g, '/')
   const branded = new RegExp(`(^|/)${BRAND_SLUG}/?$`, 'i')
   if (branded.test(clean)) {

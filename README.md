@@ -8,8 +8,8 @@ Android APK built from the same bundle.
 
 Built with **React 18 + Vite + Tailwind CSS v4**, bundled with `vite-plugin-singlefile`.
 
-- **Live app (Vercel, canonical):** <https://pearltax-automation.vercel.app/pearltax-automation/>
-- **Mirror (GitHub Pages):** <https://mwangwemugagga1-web.github.io/pearltax-automation/>
+- **Live app (GitHub Pages, canonical):** <https://mwangwemugagga1-web.github.io/pearltax-automation/>
+- **Vercel deployment:** <https://pearltax-automation.vercel.app/pearltax-automation/>
 - **Source on GitHub:** <https://github.com/mwangwemugagga1-web/pearltax-automation>
 
 ### Access note
@@ -17,9 +17,9 @@ Built with **React 18 + Vite + Tailwind CSS v4**, bundled with `vite-plugin-sing
 Some networks (including the network this project was built on) cannot route to the
 Vercel `*.vercel.app` anycast IPs `64.29.17.x` and `216.198.79.x` on port 443, while
 Vercel's custom-domain IPs `76.76.21.x` and GitHub Pages (`185.199.108.x`) are
-reachable. The GitHub Pages mirror, built from the same `dist` folder, is therefore the
-reachable public link when a network blocks `*.vercel.app`. On the mirror the in-app
-Share on WhatsApp button shares the mirror URL; on Vercel it shares the Vercel URL.
+reachable. The GitHub Pages copy, built from the same `dist` folder, is therefore the
+canonical public link. The in-app Share on WhatsApp button shares that address even
+when the page is opened from the Vercel deployment.
 
 > **Demonstration only.** PearlTax Automation is a fictional brand. It is not affiliated
 > with URA, NSSF, Bank of Uganda, URSB, ASYCUDA World, PwC, Deloitte, EY or KPMG. All
@@ -69,15 +69,17 @@ The Home hero, the Download page and the Footer each have a **Share on WhatsApp*
 button. It opens `https://wa.me/?text=...` with a ready message that names PearlTax
 Automation and carries the branded link (`src/lib/share.js`):
 
-- On a hosted site it shares `https://<your-domain>/pearltax-automation/`.
+- On GitHub Pages or Vercel it shares
+  `https://mwangwemugagga1-web.github.io/pearltax-automation/` (the canonical public
+  address that opens on networks where `*.vercel.app` is unreachable).
+- On any other host or the dev server it shares `https://<host>/pearltax-automation/`.
 - On the preview server it shares `http://localhost:4173/pearltax-automation/`
   (that address only opens on the computer running the preview).
 - When opened from a local file (double-clicked `dist/index.html` or inside the
   APK) the button is hidden, because a file path is not shareable.
 
 To share right now, use the live deployment:
-`https://pearltax-automation.vercel.app/pearltax-automation/` (the bare root
-`https://pearltax-automation.vercel.app/` redirects there). The page carries Open Graph
+`https://mwangwemugagga1-web.github.io/pearltax-automation/`. The page carries Open Graph
 and Twitter metadata plus a 1200x630 preview image (`public/og-image.png`, also copied
 to `public/pearltax-automation/og-image.png`), so WhatsApp shows the PearlTax Automation
 name, description and branded card.
@@ -125,21 +127,22 @@ the IndexNow key file at the staged root.
 GitHub Pages serves the mirrored build at
 `https://mwangwemugagga1-web.github.io/pearltax-automation/` from the `gh-pages` branch
 (branch root holds the contents of `dist/` plus an empty `.nojekyll` file). Pages is
-configured with `build_type: legacy` and source `gh-pages` at `/`.
+configured with `build_type: legacy` and source `gh-pages` at `/`. This is the
+canonical public link: `index.html` metadata, `sitemap.xml`, `robots.txt` and the
+Share on WhatsApp message all point here.
 
 To refresh the mirror after rebuilding, copy `dist` contents into a temporary folder,
 add `.nojekyll`, commit on an orphan `gh-pages` branch and force push it to
-`https://github.com/mwangwemugagga1-web/pearltax-automation.git`. The canonical link in
-`index.html` still points search engines at the Vercel branded URL.
+`https://github.com/mwangwemugagga1-web/pearltax-automation.git`.
 
 ### Search engines and IndexNow
 
 The build includes SEO files copied to the deployment root:
 
 - `robots.txt` and `sitemap.xml` live at the deployment root and point crawlers at the
-  Vercel branded URL. The GitHub Pages mirror folder under `dist/` does not sit at a
-  host root, so it relies on the canonical link in each page to point search engines
-  to Vercel.
+  GitHub Pages branded URL. GitHub Pages project sites do not serve a site level
+  `robots.txt`; submit `https://mwangwemugagga1-web.github.io/pearltax-automation/sitemap.xml`
+  in Search Console and use the canonical link in the page to identify the preferred URL.
 - IndexNow key file `db27c560c1cc463cbb5b309b3465e29e.txt` (also served at the root).
 - `index.html`: `robots` meta `index, follow`, sitemap link, canonical, Open Graph and
   Twitter tags, and `WebSite` JSON-LD naming PearlTax Automation.
