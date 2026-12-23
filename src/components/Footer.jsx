@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 import { Logo } from './Navbar.jsx'
 import { SERVICES } from '../data/services.js'
 import { PORTAL_LINKS } from '../data/portals.js'
-import { EXPERT } from '../data/contact.js'
+import { EXPERT, DEVELOPER } from '../data/contact.js'
 import { APK } from '../data/downloads.js'
 import ShareWhatsApp from './ShareWhatsApp.jsx'
 
@@ -168,6 +168,26 @@ export default function Footer() {
                 <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
                 hello@pearltax.ug
               </li>
+              <li className="rounded-2xl bg-white/5 p-3.5 ring-1 ring-inset ring-white/10">
+                <a
+                  href={DEVELOPER.phoneHref}
+                  className="group flex items-center gap-3"
+                  aria-label={`Call ${DEVELOPER.label} ${DEVELOPER.name} on ${DEVELOPER.phoneDisplay}`}
+                >
+                  <span className="rounded-xl bg-gold-400/15 p-2.5 text-gold-300">
+                    <Icon name="phone" className="h-4 w-4" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-gold-300">
+                      {DEVELOPER.label} {DEVELOPER.name}
+                    </span>
+                    <span className="block text-sm font-bold tabular-nums text-white transition group-hover:text-gold-300">
+                      {DEVELOPER.phoneDisplay}
+                    </span>
+                    <span className="block text-[11px] text-pine-100/60">Tap to call</span>
+                  </span>
+                </a>
+              </li>
             </ul>
             <div className="mt-6 rounded-2xl bg-white/5 p-4 ring-1 ring-inset ring-white/10">
               <p className="text-sm font-bold text-white">New here?</p>
@@ -194,9 +214,14 @@ export default function Footer() {
             or the Bank of Uganda, and Big Four commentary on this site is illustrative, not a
             statement by those firms.
           </p>
-          <p className="mt-3 text-xs text-pine-100/50">
-            © {new Date().getFullYear()} PearlTax Automation Ltd · Kampala, Uganda · Built for the
-            Ugandan business community.
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-pine-100/50">
+            <span>© {new Date().getFullYear()} PearlTax Automation Ltd · Kampala, Uganda · Built for the Ugandan business community.</span>
+            <a
+              href={DEVELOPER.phoneHref}
+              className="font-semibold text-pine-100/75 transition hover:text-gold-300"
+            >
+              {DEVELOPER.label} {DEVELOPER.name} · {DEVELOPER.phoneDisplay}
+            </a>
           </p>
         </div>
       </div>
