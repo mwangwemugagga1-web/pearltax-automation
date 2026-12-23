@@ -8,6 +8,9 @@ Android APK built from the same bundle.
 
 Built with **React 18 + Vite + Tailwind CSS v4**, bundled with `vite-plugin-singlefile`.
 
+- **Live app:** <https://pearltax-automation.vercel.app/pearltax-automation/>
+- **Source on GitHub:** <https://github.com/mwangwemugagga1-web/pearltax-automation>
+
 > **Demonstration only.** PearlTax Automation is a fictional brand. It is not affiliated
 > with URA, NSSF, Bank of Uganda, URSB, ASYCUDA World, PwC, Deloitte, EY or KPMG. All
 > rates, thresholds, deadlines and law summaries are indicative FY 2025/26 defaults.
@@ -90,6 +93,13 @@ The current live deployment was uploaded from a staged copy of the built `dist` 
 ```powershell
 npx vercel deploy <staged-folder> --prod --yes --project pearltax-automation --create-if-missing
 ```
+
+The GitHub repository `mwangwemugagga1-web/pearltax-automation` is public and holds the
+full source plus the prebuilt `dist/` and APK. Vercel Git auto-deploy is not connected
+yet: connecting requires adding a GitHub Login Connection to the Vercel account first
+(Vercel returned `You need to add a Login Connection to your GitHub account first`).
+After adding it in Vercel account settings, run
+`npx vercel git connect https://github.com/mwangwemugagga1-web/pearltax-automation --project pearltax-automation --yes`.
 
 After rebuilding (`npm run build`, and the APK if needed), stage a folder containing
 `dist/index.html`, `dist/PearlTax-Automation.apk`, the `dist/pearltax-automation/`
