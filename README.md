@@ -8,8 +8,18 @@ Android APK built from the same bundle.
 
 Built with **React 18 + Vite + Tailwind CSS v4**, bundled with `vite-plugin-singlefile`.
 
-- **Live app:** <https://pearltax-automation.vercel.app/pearltax-automation/>
+- **Live app (Vercel, canonical):** <https://pearltax-automation.vercel.app/pearltax-automation/>
+- **Mirror (GitHub Pages):** <https://mwangwemugagga1-web.github.io/pearltax-automation/>
 - **Source on GitHub:** <https://github.com/mwangwemugagga1-web/pearltax-automation>
+
+### Access note
+
+Some networks (including the network this project was built on) cannot route to the
+Vercel `*.vercel.app` anycast IPs `64.29.17.x` and `216.198.79.x` on port 443, while
+Vercel's custom-domain IPs `76.76.21.x` and GitHub Pages are reachable. The GitHub
+Pages mirror is deployed by `.github/workflows/pages.yml` on every push to `main`, so
+there is a reachable public link while the Vercel side is resolved with a custom domain
+pointing to `cname.vercel-dns.com`.
 
 > **Demonstration only.** PearlTax Automation is a fictional brand. It is not affiliated
 > with URA, NSSF, Bank of Uganda, URSB, ASYCUDA World, PwC, Deloitte, EY or KPMG. All
@@ -114,10 +124,10 @@ the IndexNow key file at the staged root.
 
 The build includes SEO files copied to the deployment root:
 
-- `robots.txt`: allows all crawlers and points to
-  `https://pearltax-automation.vercel.app/sitemap.xml`.
-- `sitemap.xml`: lists the branded canonical URL
-  `https://pearltax-automation.vercel.app/pearltax-automation/`.
+- `robots.txt` and `sitemap.xml` live at the deployment root and point crawlers at the
+  Vercel branded URL. The GitHub Pages mirror folder under `dist/` does not sit at a
+  host root, so it relies on the canonical link in each page to point search engines
+  to Vercel.
 - IndexNow key file `db27c560c1cc463cbb5b309b3465e29e.txt` (also served at the root).
 - `index.html`: `robots` meta `index, follow`, sitemap link, canonical, Open Graph and
   Twitter tags, and `WebSite` JSON-LD naming PearlTax Automation.
